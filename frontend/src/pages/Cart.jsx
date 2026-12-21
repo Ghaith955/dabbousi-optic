@@ -59,7 +59,7 @@ export default function Cart() {
                     <button type="button" aria-label="+" onClick={() => quantite(i.id, (i.qte ?? 1) + 1)}>+</button>
                   </div>
                 )}
-                <button type="button" className="link" style={{ background: 'none', border: 0, cursor: 'pointer', minHeight: 44 }} onClick={() => retirer(i.id)}>{t.common.remove}</button>
+                <button type="button" className="link" style={{ minHeight: 44 }} onClick={() => retirer(i.id)}>{t.common.remove}</button>
               </div>
             </li>
           ))}

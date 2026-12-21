@@ -1,21 +1,21 @@
 export default {
   meta: {
-    title: 'Dabbousi Optic: optician and eye exams in Tunis',
-    description: 'Optician in Tunis: eye exams by appointment, frames, sunglasses and contact lenses, lenses made to measure.',
+    title: 'Dabbousi Optic: glasses and lenses in Tunis',
+    description: 'Optician in Tunis: frames, sunglasses and contact lenses, lenses made to measure.',
   },
   a11y: { skip: 'Skip to content', menu: 'Menu', close: 'Close', cart: 'Cart', lang: 'Language', home: 'Dabbousi Optic home' },
   nav: {
-    vue: 'Glasses', solaire: 'Sunglasses', lentilles: 'Contact lenses', examen: 'Eye exam',
+    vue: 'Glasses', solaire: 'Sunglasses', lentilles: 'Contact lenses',
     quiz: 'Find my shape', about: 'The shop', contact: 'Contact', faq: 'Questions', shop: 'Shop', book: 'Book',
   },
   common: {
-    bookExam: 'Book an eye exam', from: 'from', seeFrames: 'See the frames', back: 'Back',
+    visitUs: 'Visit the shop', from: 'from', seeFrames: 'See the frames', back: 'Back',
     sending: 'Sending…', retry: 'Try again', loading: 'Loading…', example: 'Indicative prices',
     required: 'required', optional: 'optional', remove: 'Remove', edit: 'Change', or: 'or',
   },
   home: {
     h1a: 'Clarity,', h1b: 'crafted.',
-    lede: 'A 30-minute eye exam and hand-picked frames, in Tunis.',
+    lede: 'Hand-picked frames and lenses made to measure, in Tunis.',
     heroAlt: 'Tortoiseshell frame resting in low evening light',
     band: { label: 'In the window', title: 'Chosen one by one, fitted to you.', text: 'Every frame is picked for its material and how it wears, then adjusted to your face on the day you collect it.' },
     nouveautes: 'New this season',
@@ -29,14 +29,14 @@ export default {
     brands: 'Our lines',
     services: 'What we do for you',
     s: [
-      { t: 'Eye exam', d: 'A full refraction and advice, in 30 minutes, by appointment.' },
+      { t: 'Advice in the shop', d: 'Shape, material and colour: we help you choose the frame that suits you.' },
       { t: 'Made-to-measure lenses', d: 'Single vision, progressive, thinned: centred on your measurements.' },
       { t: 'Contact lenses', d: 'First fitting, learning to put them in, check-up.' },
       { t: 'Workshop', d: 'Adjustments, new nose pads and small repairs, on the spot.' },
     ],
     reviews: 'What our customers say',
-    inkTitle: 'Your eye exam in 30 minutes.',
-    inkText: 'Monday to Saturday. Pick the time online and we confirm by phone.',
+    inkTitle: 'Come and try them on in the shop.',
+    inkText: 'Monday to Saturday, every frame can be tried on in the shop, then adjusted to your face.',
     visit: 'Find us',
     hours: 'Opening hours',
     closed: 'Closed',
@@ -116,24 +116,11 @@ export default {
     },
   },
   booking: {
-    title: 'Book an appointment',
-    lede: 'Choose the service, the day and the time. We confirm by phone.',
-    service: 'Service', day: 'Day', time: 'Time', you: 'Your details',
-    services: { examen: 'Eye exam', lentilles: 'Contact lenses', essayage: 'Fitting', ajustage: 'Adjustment' },
-    durations: { examen: '30 min', lentilles: '30 min', essayage: '30 min', ajustage: '30 min' },
-    next: (when) => `Next slot: ${when}`, later: 'Later', full: 'Full', slotsLeft: (n) => `${n} free`,
-    morning: 'Morning', afternoon: 'Afternoon', searching: 'Looking for free times…',
-    noSlots: 'No time left that day.', nextDay: 'See the next free day', loadError: 'The times could not be loaded.',
-    pickDay: 'Choose a day first.', otherDate: 'Another date',
-    name: 'Full name', phone: 'Phone', email: 'Email', firstVisit: 'This is my first visit', message: 'Message',
-    phoneHelp: '8 digits, for example 98 123 456.',
-    confirm: 'Confirm the appointment',
-    errors: { nom: 'Write your name.', telephone: 'Write an 8-digit Tunisian number.', email: 'Check the email address.', heure: 'Choose a time.', date: 'Choose a day.' },
+    name: 'Full name', phone: 'Phone', email: 'Email',
+    errors: { nom: 'Write your name.', telephone: 'Write an 8-digit Tunisian number.', email: 'Check the email address.' },
     summaryTitle: (n) => `${n} field(s) to fix`,
     tooMany: 'Too many requests from this connection. Try again in an hour or call the shop.',
     network: 'The request could not be sent. Check your connection and try again.',
-    done: 'Booked.', doneText: (s, when) => `${s}, ${when}. We will call you to confirm.`,
-    addCal: 'Add to calendar', newOne: 'Book another appointment',
   },
   cart: {
     title: 'Cart', empty: 'Your cart is empty.', browse: 'See the frames',
@@ -161,11 +148,11 @@ export default {
     title: 'The shop',
     lede: 'An independent optician in central Tunis who picks every frame and takes time to measure.',
     p: [
-      'At Dabbousi Optic, eye exams are by appointment, with no queue: thirty minutes to measure, understand how you use your eyes and advise you.',
+      'At Dabbousi Optic we take our time: trying on, comparing, measuring your pupillary distance and advising the frame that suits you.',
       'Frames come from workshops we know, in acetate, titanium and fine metal. Each one is adjusted to your face before you leave.',
       'Lenses are centred on your measurements and checked on delivery. If anything feels wrong, come back: adjustments are free.',
     ],
-    equipment: 'The equipment', eq: ['Refractor for eye exams', 'Lensmeter to check lenses', 'Fitting and adjustment workshop'],
+    equipment: 'The equipment', eq: ['Pupillometer for taking measurements', 'Lensmeter to check lenses', 'Fitting and adjustment workshop'],
   },
   contact: {
     title: 'Contact', lede: 'Visit, call or write: we answer the same day.',
@@ -179,7 +166,7 @@ export default {
     groups: [
       { t: 'Lenses', q: [
         ['How long until my glasses are ready?', '3 to 7 days depending on the lenses. Progressive and extra-thin lenses take the longest.'],
-        ['Which thickness should I choose?', 'Above ±4 dioptres, a thinned (1.6) or extra-thin (1.67) lens is lighter and looks better. We advise you during the exam.'],
+        ['Which thickness should I choose?', 'Above ±4 dioptres, a thinned (1.6) or extra-thin (1.67) lens is lighter and looks better. We advise you in the shop.'],
         ['Is a blue-light filter useful?', 'It reduces blue glare from screens; comfort varies from person to person. It is not essential.'],
       ] },
       { t: 'Delivery', q: [
@@ -197,7 +184,7 @@ export default {
     none: 'No question matches. Write to us from the Contact page.',
   },
   footer: {
-    line: 'Optician in Tunis: eye exams, frames, sunglasses and contact lenses.',
+    line: 'Optician in Tunis: frames, sunglasses and contact lenses.',
     newsletter: 'New collections, once a month', email: 'Your email', subscribe: 'Subscribe', subscribed: 'You are subscribed. Thank you.',
     credits: 'Photo credits', rights: 'Dabbousi Optic',
   },

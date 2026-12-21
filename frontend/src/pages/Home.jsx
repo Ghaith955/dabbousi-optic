@@ -7,6 +7,7 @@ import { getAvis, getMarques } from '../lib/api.js'
 import { aujourdhuiTunis, nomJour } from '../lib/format.js'
 import { BOUTIQUE, HORAIRES, MARQUES } from '../data/catalogue.js'
 import { FrameCard, useProduits } from '../components/Catalogue.jsx'
+import LensButton from '../components/LensButton.jsx'
 
 const IMG = '/assets/img/'
 gsap.registerPlugin(ScrollTrigger)
@@ -58,8 +59,8 @@ function Hero() {
         <div className="hero__lede">
           <p>{t.home.lede}</p>
           <div className="hero__acts">
-            <Link className="btn" to={`/${lang}/rendez-vous?service=examen`}>{t.common.bookExam}</Link>
-            <Link className="link" to={`/${lang}/boutique?categorie=vue`}>{t.common.seeFrames}</Link>
+            <LensButton to={`/${lang}/boutique?categorie=vue`}>{t.common.seeFrames}</LensButton>
+            <LensButton to={`/${lang}/quiz`} icon="face" tone="glass">{t.nav.quiz}</LensButton>
           </div>
         </div>
       </div>
@@ -76,7 +77,7 @@ function Band() {
         <p className="eyebrow">{t.home.band.label}</p>
         <h2 id="band-h" className="display-lg">{t.home.band.title}</h2>
         <p>{t.home.band.text}</p>
-        <Link className="btn btn--paper" to={`/${lang}/boutique`}>{t.common.seeFrames}</Link>
+        <LensButton to={`/${lang}/boutique`} tone="light">{t.common.seeFrames}</LensButton>
       </div>
     </section>
   )
@@ -124,7 +125,7 @@ function QuizTeaser() {
       <div className="duo__text">
         <h2 id="quiz-h" className="display-lg">{t.home.quizTitle}</h2>
         <p className="lead">{t.home.quizText}</p>
-        <Link className="btn" to={`/${lang}/quiz`}>{t.home.quizCta}</Link>
+        <LensButton to={`/${lang}/quiz`} icon="face">{t.home.quizCta}</LensButton>
       </div>
     </section>
   )
@@ -184,14 +185,14 @@ function Reviews() {
 }
 
 function InkTile() {
-  const { lang, t } = useI18n()
+  const { t } = useI18n()
   return (
     <section className="band band--end" aria-labelledby="ink-h">
       <img className="band__photo" {...src('boutique')} sizes="100vw" alt="" loading="lazy" />
       <div className="band__text">
         <h2 id="ink-h" className="display-lg">{t.home.inkTitle}</h2>
         <p>{t.home.inkText}</p>
-        <Link className="btn btn--paper" to={`/${lang}/rendez-vous?service=examen`}>{t.common.bookExam}</Link>
+        <LensButton href="#visit-h" icon="pin" tone="light">{t.common.visitUs}</LensButton>
       </div>
     </section>
   )
@@ -221,7 +222,7 @@ function Visit() {
       <div className="visit">
         <address className="addr">
           <span>{BOUTIQUE.quartier}<br />{BOUTIQUE.ville}</span>
-          <a className="btn btn--ghost" href={BOUTIQUE.carte} target="_blank" rel="noopener">{t.home.directions}</a>
+          <LensButton href={BOUTIQUE.carte} icon="map" tone="line" target="_blank" rel="noopener">{t.home.directions}</LensButton>
         </address>
         <div>
           <h3 className="label" style={{ marginBottom: 12 }}>{t.home.hours}</h3>

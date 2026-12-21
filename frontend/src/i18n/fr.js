@@ -1,21 +1,21 @@
 export default {
   meta: {
-    title: 'Dabbousi Optic : opticienne et examens de vue à Tunis',
-    description: 'Opticienne à Tunis : examen de vue sur rendez-vous, montures, solaires et lentilles, verres sur mesure.',
+    title: 'Dabbousi Optic : lunettes et lentilles à Tunis',
+    description: 'Opticienne à Tunis : montures, solaires et lentilles, verres sur mesure.',
   },
   a11y: { skip: 'Aller au contenu', menu: 'Menu', close: 'Fermer', cart: 'Panier', lang: 'Langue', home: 'Accueil Dabbousi Optic' },
   nav: {
-    vue: 'Lunettes de vue', solaire: 'Solaires', lentilles: 'Lentilles', examen: 'Examen de vue',
+    vue: 'Lunettes de vue', solaire: 'Solaires', lentilles: 'Lentilles',
     quiz: 'Trouver ma forme', about: 'La boutique', contact: 'Contact', faq: 'Questions', shop: 'Boutique', book: 'Réserver',
   },
   common: {
-    bookExam: 'Réserver un examen', from: 'dès', seeFrames: 'Voir les montures', back: 'Retour',
+    visitUs: 'Venir en boutique', from: 'dès', seeFrames: 'Voir les montures', back: 'Retour',
     sending: 'Envoi…', retry: 'Réessayer', loading: 'Chargement…', example: 'Prix indicatifs',
     required: 'obligatoire', optional: 'facultatif', remove: 'Retirer', edit: 'Modifier', or: 'ou',
   },
   home: {
     h1a: 'La clarté,', h1b: 'sur mesure.',
-    lede: 'Examen de vue en 30 minutes et montures choisies à la main, à Tunis.',
+    lede: 'Des montures choisies à la main et des verres sur mesure, à Tunis.',
     heroAlt: 'Monture en écaille posée dans la lumière du soir',
     band: { label: 'La vitrine', title: 'Choisies une à une, ajustées sur vous.', text: 'Chaque monture est retenue pour sa matière et sa tenue, puis ajustée à votre visage le jour où vous venez la chercher.' },
     nouveautes: 'Arrivées cette saison',
@@ -29,14 +29,14 @@ export default {
     brands: 'Nos lignes',
     services: 'Ce que nous faisons pour vous',
     s: [
-      { t: 'Examen de vue', d: 'Réfraction complète et conseils, en 30 minutes, sur rendez-vous.' },
+      { t: 'Conseil en boutique', d: 'Forme, matière et teinte : nous vous aidons à choisir la monture qui vous va.' },
       { t: 'Verres sur mesure', d: 'Unifocaux, progressifs, amincis : centrés sur vos mesures.' },
       { t: 'Lentilles de contact', d: 'Première adaptation, apprentissage de la pose, contrôle.' },
       { t: 'Atelier', d: 'Ajustage, changement de plaquettes et petites réparations, sur place.' },
     ],
     reviews: 'Ce que disent nos clients',
-    inkTitle: 'Votre examen de vue en 30 minutes.',
-    inkText: 'Du lundi au samedi. Choisissez l\'heure en ligne, nous vous confirmons par téléphone.',
+    inkTitle: 'Venez les essayer en boutique.',
+    inkText: 'Du lundi au samedi, toutes les montures sont à essayer sur place, puis ajustées à votre visage.',
     visit: 'Nous trouver',
     hours: 'Horaires',
     closed: 'Fermé',
@@ -116,24 +116,11 @@ export default {
     },
   },
   booking: {
-    title: 'Prendre rendez-vous',
-    lede: 'Choisissez le service, le jour et l\'heure. Nous vous confirmons par téléphone.',
-    service: 'Service', day: 'Jour', time: 'Heure', you: 'Vos coordonnées',
-    services: { examen: 'Examen de vue', lentilles: 'Lentilles', essayage: 'Essayage', ajustage: 'Ajustage' },
-    durations: { examen: '30 min', lentilles: '30 min', essayage: '30 min', ajustage: '30 min' },
-    next: (when) => `Prochain créneau : ${when}`, later: 'Plus tard', full: 'Complet', slotsLeft: (n) => `${n} libres`,
-    morning: 'Matin', afternoon: 'Après-midi', searching: 'Recherche des heures libres…',
-    noSlots: 'Aucun créneau ce jour-là.', nextDay: 'Voir le prochain jour libre', loadError: 'Les heures n\'ont pas pu être chargées.',
-    pickDay: 'Choisissez d\'abord un jour.', otherDate: 'Autre date',
-    name: 'Nom et prénom', phone: 'Téléphone', email: 'E-mail', firstVisit: 'C\'est ma première visite', message: 'Message',
-    phoneHelp: '8 chiffres, par exemple 98 123 456.',
-    confirm: 'Confirmer le rendez-vous',
-    errors: { nom: 'Écrivez votre nom.', telephone: 'Écrivez un numéro tunisien à 8 chiffres.', email: 'Vérifiez l\'adresse e-mail.', heure: 'Choisissez une heure.', date: 'Choisissez un jour.' },
+    name: 'Nom et prénom', phone: 'Téléphone', email: 'E-mail',
+    errors: { nom: 'Écrivez votre nom.', telephone: 'Écrivez un numéro tunisien à 8 chiffres.', email: 'Vérifiez l\'adresse e-mail.' },
     summaryTitle: (n) => `${n} champ(s) à corriger`,
     tooMany: 'Trop de demandes depuis cette connexion. Réessayez dans une heure ou appelez la boutique.',
     network: 'La demande n\'a pas pu être envoyée. Vérifiez votre connexion et réessayez.',
-    done: 'C\'est noté.', doneText: (s, when) => `${s}, ${when}. Nous vous appelons pour confirmer.`,
-    addCal: 'Ajouter au calendrier', newOne: 'Prendre un autre rendez-vous',
   },
   cart: {
     title: 'Panier', empty: 'Votre panier est vide.', browse: 'Voir les montures',
@@ -161,11 +148,11 @@ export default {
     title: 'La boutique',
     lede: 'Une opticienne indépendante au centre de Tunis, qui choisit chaque monture et prend le temps de mesurer.',
     p: [
-      'Chez Dabbousi Optic, l\'examen de vue se fait sur rendez-vous, sans file d\'attente : trente minutes pour mesurer, comprendre votre usage et vous conseiller.',
+      'Chez Dabbousi Optic, on prend le temps : essayer, comparer, mesurer votre écart pupillaire et vous conseiller la monture qui vous va.',
       'Les montures viennent d\'ateliers que nous connaissons, en acétate, titane et métal fin. Chacune est ajustée à votre visage avant de partir.',
       'Les verres sont centrés sur vos mesures et contrôlés à la livraison. Si quelque chose gêne, vous revenez : l\'ajustage est offert.',
     ],
-    equipment: 'L\'équipement', eq: ['Réfracteur pour l\'examen de vue', 'Frontofocomètre pour le contrôle des verres', 'Atelier de montage et d\'ajustage'],
+    equipment: 'L\'équipement', eq: ['Pupillomètre pour la prise de mesures', 'Frontofocomètre pour le contrôle des verres', 'Atelier de montage et d\'ajustage'],
   },
   contact: {
     title: 'Contact', lede: 'Passez nous voir, appelez ou écrivez : nous répondons dans la journée.',
@@ -179,7 +166,7 @@ export default {
     groups: [
       { t: 'Verres', q: [
         ['Combien de temps pour avoir mes lunettes ?', 'De 3 à 7 jours selon les verres. Les progressifs et les verres extra-fins demandent le plus de temps.'],
-        ['Quelle épaisseur choisir ?', 'Au-delà de ±4 dioptries, un verre aminci (1.6) ou extra-fin (1.67) est plus léger et plus beau. Nous vous le conseillons lors de l\'examen.'],
+        ['Quelle épaisseur choisir ?', 'Au-delà de ±4 dioptries, un verre aminci (1.6) ou extra-fin (1.67) est plus léger et plus beau. Nous vous le conseillons en boutique.'],
         ['Le filtre lumière bleue est-il utile ?', 'Il réduit les reflets bleus des écrans et le confort varie selon les personnes. Il n\'est pas indispensable.'],
       ] },
       { t: 'Livraison', q: [
@@ -197,7 +184,7 @@ export default {
     none: 'Aucune question ne correspond. Écrivez-nous depuis la page Contact.',
   },
   footer: {
-    line: 'Opticienne à Tunis : examens de vue, montures, solaires et lentilles.',
+    line: 'Opticienne à Tunis : montures, solaires et lentilles.',
     newsletter: 'Nouvelles collections, une fois par mois', email: 'Votre e-mail', subscribe: 'S\'inscrire', subscribed: 'Inscription enregistrée. Merci.',
     credits: 'Crédits photo', rights: 'Dabbousi Optic',
   },

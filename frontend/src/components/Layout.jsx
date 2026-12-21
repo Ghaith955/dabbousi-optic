@@ -114,7 +114,7 @@ function Header() {
     [L('boutique?categorie=vue'), t.nav.vue],
     [L('boutique?categorie=solaire'), t.nav.solaire],
     [L('boutique?categorie=lentilles'), t.nav.lentilles],
-    [L('rendez-vous?service=examen'), t.nav.examen],
+    [L('quiz'), t.nav.quiz],
   ]
   return (
     <header className="nav">
@@ -129,7 +129,7 @@ function Header() {
         <div className="nav__end">
           <LangSwitch />
           <CartLink />
-          <Link className="btn btn--sm nav__book" to={L('rendez-vous?service=examen')}>{t.nav.book}</Link>
+          <Link className="btn btn--sm nav__book" to={L('boutique')}>{t.nav.shop}</Link>
           <button ref={btn} className="nav__menu" type="button" aria-expanded={open} aria-controls="menu-sheet" onClick={() => setOpen(!open)}>
             <span className="sr">{open ? t.a11y.close : t.a11y.menu}</span>
             <svg viewBox="0 0 24 24" aria-hidden="true">{open ? <path d="M6 6l12 12M18 6 6 18" /> : <path d="M4 8h16M4 16h16" />}</svg>
@@ -138,13 +138,13 @@ function Header() {
       </div>
       <div id="menu-sheet" ref={sheet} className="sheet" hidden={!open}>
         <nav className="sheet__links" aria-label="Menu">
-          {[...links, [L('quiz'), t.nav.quiz], [L('a-propos'), t.nav.about], [L('contact'), t.nav.contact], [L('faq'), t.nav.faq]].map(([to, label]) => (
+          {[...links, [L('a-propos'), t.nav.about], [L('contact'), t.nav.contact], [L('faq'), t.nav.faq]].map(([to, label]) => (
             <Link key={label} to={to}>{label}</Link>
           ))}
         </nav>
         <LangSwitch big />
         <div className="sheet__cta">
-          <Link className="btn btn--block" to={L('rendez-vous?service=examen')}>{t.common.bookExam}</Link>
+          <Link className="btn btn--block" to={L('boutique')}>{t.common.seeFrames}</Link>
           {BOUTIQUE.whatsapp && <a className="btn btn--whatsapp btn--block" href={`https://wa.me/${BOUTIQUE.whatsapp}`}>WhatsApp</a>}
         </div>
       </div>
@@ -182,7 +182,6 @@ function Footer() {
         <nav aria-label={t.nav.about}>
           <p className="footer__h">{t.nav.about}</p>
           <ul>
-            <li><Link to={L('rendez-vous?service=examen')}>{t.nav.examen}</Link></li>
             <li><Link to={L('a-propos')}>{t.nav.about}</Link></li>
             <li><Link to={L('contact')}>{t.nav.contact}</Link></li>
             <li><Link to={L('faq')}>{t.nav.faq}</Link></li>

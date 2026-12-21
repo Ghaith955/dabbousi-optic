@@ -111,7 +111,7 @@ export default function Shop() {
                 {actifs.map(([k, v]) => (
                   <button type="button" className="chip-x" key={k + v} onClick={() => toggle(k, v)} aria-label={`${t.common.remove} : ${label(k, v)}`}>{label(k, v)}</button>
                 ))}
-                <button type="button" className="link" style={{ background: 'none', border: 0, cursor: 'pointer', minHeight: 36 }} onClick={clear}>{t.shop.clear}</button>
+                <button type="button" className="link" style={{ minHeight: 36 }} onClick={clear}>{t.shop.clear}</button>
               </div>
             )}
           </div>

@@ -10,7 +10,6 @@ const Shop = lazy(() => import('./pages/Shop.jsx'))
 const Product = lazy(() => import('./pages/Product.jsx'))
 const TryOn = lazy(() => import('./pages/TryOn.jsx'))
 const Quiz = lazy(() => import('./pages/Quiz.jsx'))
-const Booking = lazy(() => import('./pages/Booking.jsx'))
 const Cart = lazy(() => import('./pages/Cart.jsx'))
 const Checkout = lazy(() => import('./pages/Checkout.jsx'))
 const Thanks = lazy(() => import('./pages/Thanks.jsx'))
@@ -35,7 +34,6 @@ createRoot(document.getElementById('root')).render(
           <Route path="monture/:slug" element={<Product />} />
           <Route path="essayage/:slug?" element={<TryOn />} />
           <Route path="quiz" element={<Quiz />} />
-          <Route path="rendez-vous" element={<Booking />} />
           <Route path="panier" element={<Cart />} />
           <Route path="commande" element={<Checkout />} />
           <Route path="commande/merci/:ref" element={<Thanks />} />

@@ -36,7 +36,7 @@ export function Upload({ file, onFile, error, setError }) {
         <div className="upload__file">
           <svg viewBox="0 0 24 24" width="24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.6"><path d="M6 3h8l4 4v14H6z M14 3v4h4" /></svg>
           <span>{file.name}</span>
-          <button type="button" className="link" style={{ background: 'none', border: 0, cursor: 'pointer', minHeight: 44 }} onClick={() => { onFile(null); input.current.value = '' }}>{t.common.remove}</button>
+          <button type="button" className="link" style={{ minHeight: 44 }} onClick={() => { onFile(null); input.current.value = '' }}>{t.common.remove}</button>
         </div>
       ) : (
         <>

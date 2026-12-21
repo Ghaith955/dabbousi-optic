@@ -1,10 +1,6 @@
-from django.db import IntegrityError, transaction
 from rest_framework import serializers
 
-from .creneaux import creneaux_libres, erreur_date
-from .models import Monture, RendezVous
-
-CRENEAU_PRIS = "Ce créneau vient d'être réservé. Choisissez une autre heure."
+from .models import Monture
 
 
 class MontureSerializer(serializers.ModelSerializer):
@@ -25,41 +21,3 @@ def telephone_tunisien(value):
     if len(chiffres) != 8:
         raise serializers.ValidationError("Écrivez un numéro tunisien à 8 chiffres, par exemple 98 123 456.")
     return f"+216 {chiffres[:2]} {chiffres[2:5]} {chiffres[5:]}"
-
-
-class RendezVousSerializer(serializers.ModelSerializer):
-    heure = serializers.TimeField(format="%H:%M", input_formats=["%H:%M", "%H:%M:%S"])
-
-    class Meta:
-        model = RendezVous
-        fields = ["nom", "email", "telephone", "motif", "date", "heure", "message"]
-        # The slot rule is checked in validate() with a clear message; the database
-        # constraint stays as the last guard against two simultaneous bookings.
-        validators = []
-
-    def validate_nom(self, value):
-        value = value.strip()
-        if len(value) < 2:
-            raise serializers.ValidationError("Indiquez votre nom.")
-        return value
-
-    def validate_telephone(self, value):
-        return telephone_tunisien(value)
-
-    def validate_date(self, value):
-        erreur = erreur_date(value)
-        if erreur:
-            raise serializers.ValidationError(erreur)
-        return value
-
-    def validate(self, attrs):
-        if attrs["heure"] not in creneaux_libres(attrs["date"]):
-            raise serializers.ValidationError({"heure": CRENEAU_PRIS})
-        return attrs
-
-    def create(self, validated_data):
-        try:
-            with transaction.atomic():
-                return super().create(validated_data)
-        except IntegrityError:
-            raise serializers.ValidationError({"heure": CRENEAU_PRIS})
