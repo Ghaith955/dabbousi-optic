@@ -20,6 +20,7 @@ cd backend
 python -m venv .venv
 .venv\Scripts\activate
 pip install -r requirements.txt
+copy .env.example .env        # then set the values (DJANGO_DEBUG=1 for local development)
 python manage.py migrate
 python manage.py loaddata montures
 python manage.py createsuperuser
@@ -45,18 +46,39 @@ Si l'API ne répond pas, le front affiche quand même les quatre montures de dé
 | Méthode | URL | Rôle |
 |---|---|---|
 | GET | `/api/montures/` | Montures visibles, dans l'ordre choisi dans l'admin |
-| POST | `/api/rendez-vous/` | Demande de rendez-vous (`nom`, `email`, `motif`, `date`, `creneau`, et en option `telephone`, `message`) |
+| GET | `/api/creneaux/?date=AAAA-MM-JJ` | Heures encore libres ce jour-là, ou la raison pour laquelle le jour est fermé |
+| POST | `/api/rendez-vous/` | Demande de rendez-vous (`nom`, `email`, `motif`, `date`, `heure` au format `HH:MM`, et en option `telephone`, `message`) |
 
-Côté serveur, les demandes sont validées : date à partir de demain, dans les 90 jours et jamais un dimanche. Elles sont aussi limitées à 10 envois par heure et par adresse IP.
+Comment fonctionnent les créneaux :
+- Ils durent 30 minutes (`SLOT_MINUTES`) et sont calculés à partir des **Horaires d'ouverture** et des **Jours de fermeture**, tous deux réglables dans l'admin.
+- Une heure ne peut pas être réservée deux fois : c'est la base de données qui l'interdit, même quand deux personnes valident au même instant. Un rendez-vous annulé libère son heure.
+- Les demandes sont limitées à 10 par heure et par visiteur. Derrière un proxy, réglez `NUM_PROXIES` sur le nombre de proxys placés devant Django.
+
+## Notifications
+
+À chaque nouveau rendez-vous, la boutique est prévenue :
+- **par e-mail**, aux adresses de `SHOP_NOTIFY_EMAILS`. En développement, l'e-mail s'affiche dans la console Django.
+- **par un webhook** (facultatif) : un POST JSON envoyé à `NOTIFY_WEBHOOK_URL`, par exemple un relais WhatsApp.
+
+Si une notification échoue, l'erreur est inscrite dans le journal, mais le rendez-vous reste enregistré.
+
+## Tests
+
+```powershell
+cd backend
+.venv\Scripts\python manage.py test optique
+```
 
 ## Mise en production
 
-Variables d'environnement côté Django :
+Les réglages se trouvent dans `backend/.env` (modèle : `backend/.env.example`, à ne jamais publier) :
 
-- `DJANGO_SECRET_KEY` : obligatoire, une longue valeur aléatoire.
-- `DJANGO_DEBUG=0`
-- `DJANGO_ALLOWED_HOSTS` : les domaines du site, séparés par des virgules.
-- `CORS_ALLOWED_ORIGINS` : l'adresse du front, si elle est différente de celle de l'API.
+- `DJANGO_DEBUG=0` : c'est la valeur par défaut, le debug ne s'active jamais par accident.
+- `DJANGO_SECRET_KEY` : obligatoire hors debug, sinon Django refuse de démarrer.
+- `DJANGO_ALLOWED_HOSTS` et `CORS_ALLOWED_ORIGINS` : les domaines du site.
+- `NUM_PROXIES=1` derrière un nginx.
+- `REDIS_URL` : seulement si l'API tourne sur plusieurs serveurs. Sinon, la limite anti-spam utilise un cache fichier partagé par les processus.
+- Les réglages SMTP pour les e-mails.
 
 Côté front, `npm run build` produit le dossier `frontend/dist` à servir.
 

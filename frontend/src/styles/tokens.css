@@ -1,0 +1,51 @@
+/* Tokens from DESIGN.md (binding). Change them there first.
+   Palette taken from the reference: warm greige ground, espresso ink, tortoiseshell caramel. */
+:root {
+  --paper: #EFE7DD;
+  --white: #F8F3EC;
+  --mist: #E4D8CA;
+  --hairline: #D6C6B4;
+  --ink: #2A1D15;
+  --ink-2: #1E150F;
+  --ink-hover: #3B2A1F;
+  --slate: #6B5646;
+  --gold: #A8662E;
+  --gold-text: #87501F;
+  --on-ink: #F4ECE2;
+  --on-ink-muted: #CDBBA8;
+  --success: #2F6B4F;
+  --danger: #A1301F;
+  --whatsapp: #1F7A4D;
+
+  --font-display: 'Cormorant Garamond', 'Amiri', Georgia, serif;
+  --font-text: 'Jost', 'IBM Plex Sans Arabic', system-ui, sans-serif;
+  --display-tracking: -0.01em;
+  --body-size: 17px;
+  --body-line: 1.6;
+
+  --s-2xs: 4px; --s-xs: 8px; --s-sm: 12px; --s-md: 16px; --s-lg: 24px;
+  --s-xl: 32px; --s-2xl: 48px; --s-3xl: 64px;
+  --section: clamp(72px, 10vw, 128px);
+
+  --max: 1280px;
+  --text-col: 720px;
+  --gutter: clamp(20px, 4vw, 48px);
+  --nav-h: 64px;
+
+  --r-sm: 8px; --r-md: 12px; --r-lg: 20px; --r-pill: 9999px;
+
+  --frame-float: drop-shadow(0 26px 18px rgb(42 29 21 / 0.22));
+  --scrim: rgb(30 21 15 / 0.45);
+
+  --ease-out: cubic-bezier(0.22, 0.8, 0.24, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --d-instant: 120ms; --d-quick: 200ms; --d-base: 320ms; --d-slow: 600ms;
+}
+
+html[dir='rtl'] {
+  --font-display: 'Amiri', 'Cormorant Garamond', serif;
+  --font-text: 'IBM Plex Sans Arabic', 'Jost', system-ui, sans-serif;
+  --display-tracking: 0;
+  --body-size: 18px;
+  --body-line: 1.75;
+}

@@ -30,6 +30,48 @@ class Monture(models.Model):
         return f"{self.nom} — {self.coloris}"
 
 
+class Horaire(models.Model):
+    """Heures d'ouverture d'un jour de la semaine. Un jour sans ligne est fermé."""
+
+    JOURS = [
+        (0, "Lundi"), (1, "Mardi"), (2, "Mercredi"), (3, "Jeudi"),
+        (4, "Vendredi"), (5, "Samedi"), (6, "Dimanche"),
+    ]
+
+    jour = models.PositiveSmallIntegerField(choices=JOURS, unique=True)
+    ouverture = models.TimeField()
+    fermeture = models.TimeField()
+
+    class Meta:
+        ordering = ["jour"]
+        verbose_name = "horaire d'ouverture"
+        verbose_name_plural = "horaires d'ouverture"
+        constraints = [
+            models.CheckConstraint(
+                condition=models.Q(fermeture__gt=models.F("ouverture")),
+                name="horaire_fermeture_apres_ouverture",
+            ),
+        ]
+
+    def __str__(self):
+        return f"{self.get_jour_display()} {self.ouverture:%H:%M}–{self.fermeture:%H:%M}"
+
+
+class Fermeture(models.Model):
+    """Un jour où la boutique est fermée (férié, congés, inventaire)."""
+
+    date = models.DateField(unique=True)
+    motif = models.CharField(max_length=120, blank=True)
+
+    class Meta:
+        ordering = ["date"]
+        verbose_name = "jour de fermeture"
+        verbose_name_plural = "jours de fermeture"
+
+    def __str__(self):
+        return f"{self.date:%d/%m/%Y} {self.motif}".strip()
+
+
 class RendezVous(models.Model):
     """Une demande de rendez-vous envoyée depuis le site."""
 
@@ -39,10 +81,6 @@ class RendezVous(models.Model):
         ("lentilles", "Lentilles de contact"),
         ("ajustage", "Ajustage ou réparation"),
     ]
-    CRENEAUX = [
-        ("matin", "Matin"),
-        ("apres-midi", "Après-midi"),
-    ]
     STATUTS = [
         ("nouveau", "Nouveau"),
         ("confirme", "Confirmé"),
@@ -50,11 +88,11 @@ class RendezVous(models.Model):
     ]
 
     nom = models.CharField(max_length=120)
-    email = models.EmailField()
-    telephone = models.CharField(max_length=30, blank=True)
+    email = models.EmailField(blank=True)
+    telephone = models.CharField(max_length=30)
     motif = models.CharField(max_length=20, choices=MOTIFS)
     date = models.DateField()
-    creneau = models.CharField(max_length=20, choices=CRENEAUX)
+    heure = models.TimeField()
     message = models.TextField(max_length=1000, blank=True)
     statut = models.CharField(max_length=20, choices=STATUTS, default="nouveau")
     cree_le = models.DateTimeField(auto_now_add=True)
@@ -63,6 +101,15 @@ class RendezVous(models.Model):
         ordering = ["-cree_le"]
         verbose_name = "rendez-vous"
         verbose_name_plural = "rendez-vous"
+        constraints = [
+            # The database itself refuses a second live booking for the same slot,
+            # even when two visitors submit at the same instant.
+            models.UniqueConstraint(
+                fields=["date", "heure"],
+                condition=~models.Q(statut="annule"),
+                name="un_rendez_vous_par_creneau",
+            ),
+        ]
 
     def __str__(self):
-        return f"{self.nom} — {self.get_motif_display()} le {self.date:%d/%m/%Y}"
+        return f"{self.nom} — {self.get_motif_display()} le {self.date:%d/%m/%Y} à {self.heure:%H:%M}"

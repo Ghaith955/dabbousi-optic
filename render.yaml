@@ -1,0 +1,62 @@
+# Render Blueprint: Dashboard > Blueprints > New Blueprint Instance > this repo.
+# If Render gives a service a different URL than the names below, update VITE_API_URL,
+# DJANGO_ALLOWED_HOSTS, CORS_ALLOWED_ORIGINS and CSRF_TRUSTED_ORIGINS to match.
+databases:
+  - name: dabbousi-optic-db
+    plan: free            # free Postgres expires 30 days after creation
+    databaseName: dabbousi
+    user: dabbousi
+
+services:
+  - type: web
+    name: dabbousi-optic-api
+    runtime: python
+    plan: free            # sleeps after 15 min without traffic; first request takes about a minute
+    rootDir: backend
+    buildCommand: ./build.sh
+    startCommand: gunicorn config.wsgi:application
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.9
+      - key: DATABASE_URL
+        fromDatabase:
+          name: dabbousi-optic-db
+          property: connectionString
+      - key: DJANGO_SECRET_KEY
+        generateValue: true
+      - key: DJANGO_DEBUG
+        value: "0"
+      - key: DJANGO_ALLOWED_HOSTS
+        value: dabbousi-optic-api.onrender.com
+      - key: CORS_ALLOWED_ORIGINS
+        value: https://dabbousi-optic.onrender.com
+      - key: CSRF_TRUSTED_ORIGINS
+        value: https://dabbousi-optic-api.onrender.com
+      - key: NUM_PROXIES
+        value: "1"
+      - key: SHOP_NOTIFY_EMAILS
+        sync: false
+
+  - type: web
+    name: dabbousi-optic
+    runtime: static
+    rootDir: frontend
+    buildCommand: npm ci && npm run build
+    staticPublishPath: dist
+    envVars:
+      - key: VITE_API_URL
+        value: https://dabbousi-optic-api.onrender.com
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html
+    headers:
+      - path: /*
+        name: X-Content-Type-Options
+        value: nosniff
+      - path: /*
+        name: Referrer-Policy
+        value: strict-origin-when-cross-origin
+      - path: /*
+        name: X-Frame-Options
+        value: SAMEORIGIN

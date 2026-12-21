@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dabbousi Optic : prototype de direction artistique</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&family=Instrument+Serif&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #F7F6F3; --white: #FFFFFF; --ink: #14213D; --slate: #5B6478; --gold: #C9A227; --gold-text: #7A5C08;
+    --ease-out: cubic-bezier(0.22, 0.8, 0.24, 1);
+    --display: 'Instrument Serif', Georgia, serif;
+    --text: 'Instrument Sans', system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font: 17px/1.55 var(--text); }
+  .wrap { max-width: 1280px; margin-inline: auto; padding-inline: clamp(20px, 4vw, 48px); }
+
+  /* ---------- 1. Through the lens ---------- */
+  .hero { min-height: 92vh; display: grid; align-content: center; gap: 40px; padding-block: 96px 72px; }
+  .stage { position: relative; }
+  .stage { font-size: clamp(56px, 16vw, 168px); width: fit-content; }
+  .headline { margin: 0; font: 400 1em/0.98 var(--display); letter-spacing: -0.025em; }
+  .headline span { display: block; }
+  .headline.base { filter: blur(0); }
+  .headline.sharp {
+    position: absolute; inset: 0; pointer-events: none;
+    /* the two lenses: same geometry as the frame below */
+    -webkit-mask: var(--lenses); mask: var(--lenses);
+  }
+  /* Lens geometry in em, so it stays on « clarté » at every width (frame SVG uses the same numbers ×100). */
+  .stage {
+    --lenses:
+      radial-gradient(ellipse .48em .40em at 1.35em .52em, #000 97%, transparent 100%),
+      radial-gradient(ellipse .48em .40em at 2.40em .52em, #000 97%, transparent 100%);
+  }
+  .frame { position: absolute; inset-block-start: 0; inset-inline-start: 0; width: 3.4em; height: 1em; overflow: visible; pointer-events: none; }
+  .frame * { vector-effect: non-scaling-stroke; }
+
+  .js .stage:not(.done) .headline.base { filter: blur(14px); }
+  .js .stage:not(.done) .headline.sharp,
+  .js .stage:not(.done) .frame { opacity: 0; transform: translateY(-12px); }
+  .js .stage.play .headline.sharp, .js .stage.play .frame {
+    opacity: 1; transform: none; transition: opacity 500ms var(--ease-out), transform 700ms var(--ease-out);
+  }
+  .stage.done .headline.base { filter: blur(0); transition: filter 500ms var(--ease-out); }
+
+  .lede { display: flex; flex-wrap: wrap; gap: 16px 32px; align-items: center; }
+  .lede p { margin: 0; font-size: clamp(19px, 1.6vw, 22px); color: var(--slate); max-width: 34ch; }
+  .btn {
+    display: inline-flex; align-items: center; min-height: 48px; padding: 14px 26px; border-radius: 9999px;
+    background: var(--ink); color: var(--paper); font: 600 17px/1 var(--text); text-decoration: none; border: 0; cursor: pointer;
+    transition: background-color 200ms, transform 120ms;
+  }
+  .btn:hover { background: #1f2f52; }
+  .btn:active { transform: scale(0.97); }
+  .btn.ghost { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
+  :focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+
+  /* ---------- 2. Light on glass ---------- */
+  .case { padding-block: clamp(72px, 10vw, 128px); }
+  .case h2 { margin: 0 0 32px; font: 400 clamp(34px, 4.5vw, 56px)/1.05 var(--display); letter-spacing: -0.015em; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1px; background: var(--paper); }
+  .item { position: relative; }
+  .tile { position: relative; aspect-ratio: 4 / 3; background: var(--white); overflow: hidden; display: grid; place-items: center; }
+  .tile svg { width: 72%; transition: transform 320ms var(--ease-out); filter: drop-shadow(0 22px 14px rgb(20 33 61 / 0.18)); }
+  /* The light lives only on the frame: a gradient band masked by the frame's own shape.
+     With real photos the mask is the frame's transparent PNG (mask-image: url(front.png)). */
+  .glint { transform-box: view-box; transform: translateX(-100%); }
+  .item:hover .tile svg, .item:focus-within .tile svg { transform: scale(1.03); }
+  .item:hover .glint, .item:focus-within .glint { transform: translateX(100%); transition: transform 700ms var(--ease-out); }
+  .meta { padding: 16px 4px 24px; display: grid; gap: 2px; }
+  .brand { font-size: 14px; color: var(--slate); }
+  .name { font-weight: 600; font-size: 19px; color: var(--ink); text-decoration: none; }
+  .name::after { content: ""; position: absolute; inset: 0; }   /* stretched link */
+  .price { font-weight: 600; color: var(--gold-text); font-variant-numeric: tabular-nums; }
+  .measure { font-size: 14px; color: var(--slate); font-variant-numeric: tabular-nums; }
+
+  .note { font-size: 14px; color: var(--slate); padding-block: 24px 48px; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .js .stage:not(.done) .headline.base { filter: none; }
+    .js .stage:not(.done) .headline.sharp, .js .stage:not(.done) .frame { opacity: 1; transform: none; }
+    .glint { display: none; }
+    .tile svg { transition: none; }
+  }
+</style>
+</head>
+<body>
+<script>document.documentElement.classList.add('js')</script>
+
+<main>
+  <section class="hero wrap" aria-labelledby="h">
+    <div class="stage" id="stage">
+      <h1 class="headline base" id="h"><span>La clarté,</span> <span>sur mesure.</span></h1>
+      <p class="headline sharp" aria-hidden="true"><span>La clarté,</span> <span>sur mesure.</span></p>
+      <!-- Outline frame. In the site: the shop's own front-view PNG, same lens geometry. -->
+      <svg class="frame" viewBox="0 0 340 100" aria-hidden="true">
+        <g fill="none" stroke="#14213D" stroke-width="2.5">
+          <ellipse cx="135" cy="52" rx="48" ry="40"/>
+          <ellipse cx="240" cy="52" rx="48" ry="40"/>
+          <path d="M183 46 Q187.5 38 192 46"/>
+          <path d="M87 40 L58 30"/><path d="M288 40 L317 30"/>
+        </g>
+        <g fill="none" stroke="#C9A227" stroke-width="1.5" opacity=".9">
+          <path d="M101 30 Q114 18 132 16"/><path d="M206 30 Q219 18 237 16"/>
+        </g>
+      </svg>
+    </div>
+    <div class="lede">
+      <p>Examen de vue en 30 minutes et montures choisies à la main, à Tunis.</p>
+      <a class="btn" href="#">Réserver un examen</a>
+      <button class="btn ghost" type="button" id="replay">Rejouer l'effet</button>
+    </div>
+  </section>
+
+  <section class="case wrap" aria-labelledby="c">
+    <h2 id="c">Lunettes de vue</h2>
+    <div class="grid">
+      <article class="item">
+        <div class="tile">
+          <svg viewBox="0 0 220 80" aria-hidden="true"><g fill="none" stroke="#3a2a1a" stroke-width="7"><rect x="10" y="10" width="86" height="60" rx="26"/><rect x="124" y="10" width="86" height="60" rx="26"/><path d="M96 34 q14 -10 28 0"/></g><g fill="rgb(185 200 220 / .25)"><rect x="13" y="13" width="80" height="54" rx="23"/><rect x="127" y="13" width="80" height="54" rx="23"/></g></svg>
+        </div>
+        <div class="meta">
+          <span class="brand">Dabbousi Atelier</span>
+          <a class="name" href="#">Carthage</a>
+          <span class="price">390 DT</span>
+          <span class="measure">52 □ 18 – 145</span>
+        </div>
+      </article>
+      <article class="item">
+        <div class="tile">
+          <svg viewBox="0 0 220 80" aria-hidden="true"><g fill="none" stroke="#14213D" stroke-width="4"><circle cx="55" cy="40" r="32"/><circle cx="165" cy="40" r="32"/><path d="M87 36 q23 -14 46 0"/></g><g fill="rgb(185 200 220 / .25)"><circle cx="55" cy="40" r="30"/><circle cx="165" cy="40" r="30"/></g></svg>
+        </div>
+        <div class="meta">
+          <span class="brand">Dabbousi Atelier</span>
+          <a class="name" href="#">Sidi Bou Saïd</a>
+          <span class="price">420 DT</span>
+          <span class="measure">49 □ 21 – 140</span>
+        </div>
+      </article>
+      <article class="item">
+        <div class="tile">
+          <svg viewBox="0 0 220 80" aria-hidden="true"><g fill="none" stroke="#7A5C08" stroke-width="5"><path d="M10 18 h86 v24 q0 28 -43 28 q-43 0 -43 -28z"/><path d="M124 18 h86 v24 q0 28 -43 28 q-43 0 -43 -28z"/><path d="M96 26 q14 -8 28 0"/></g></svg>
+        </div>
+        <div class="meta">
+          <span class="brand">Dabbousi Atelier</span>
+          <a class="name" href="#">La Marsa</a>
+          <span class="price">460 DT</span>
+          <span class="measure">54 □ 17 – 145</span>
+        </div>
+      </article>
+    </div>
+    <p class="note">Prototype : montures dessinées en attendant les photos de la boutique. Survolez une monture, ou tabulez jusqu'à son nom.</p>
+  </section>
+</main>
+
+<script>
+  const stage = document.getElementById('stage');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function play() {
+    stage.classList.remove('play', 'done');
+    if (reduce) { stage.classList.add('done'); return; }
+    void stage.offsetWidth;
+    requestAnimationFrame(() => stage.classList.add('play'));
+    setTimeout(() => stage.classList.add('done'), 1100);
+  }
+  document.fonts.ready.then(play);
+
+  // Light on glass: build, for each frame drawing, a band of light masked by the frame itself.
+  const NS = 'http://www.w3.org/2000/svg';
+  document.querySelectorAll('.tile svg').forEach((svg, i) => {
+    const [w, h] = svg.viewBox.baseVal ? [svg.viewBox.baseVal.width, svg.viewBox.baseVal.height] : [220, 80];
+    const defs = document.createElementNS(NS, 'defs');
+    defs.innerHTML = `
+      <linearGradient id="band${i}" x1="0" y1="0" x2="1" y2="0.35">
+        <stop offset=".38" stop-color="#fff" stop-opacity="0"/>
+        <stop offset=".5" stop-color="#fff" stop-opacity=".9"/>
+        <stop offset=".56" stop-color="#C9A227" stop-opacity=".55"/>
+        <stop offset=".66" stop-color="#fff" stop-opacity="0"/>
+      </linearGradient>
+      <mask id="m${i}" maskUnits="userSpaceOnUse"></mask>`;
+    const mask = defs.querySelector('mask');
+    svg.querySelectorAll(':scope > g').forEach(g => {
+      const c = g.cloneNode(true);
+      if (g.getAttribute('stroke')) c.setAttribute('stroke', '#fff');
+      if (g.getAttribute('fill') && g.getAttribute('fill') !== 'none') c.setAttribute('fill', 'rgb(255 255 255 / .55)');
+      mask.appendChild(c);
+    });
+    const r = document.createElementNS(NS, 'rect');
+    Object.entries({ x: 0, y: 0, width: w, height: h, fill: `url(#band${i})`, mask: `url(#m${i})`, class: 'glint' })
+      .forEach(([k, v]) => r.setAttribute(k, v));
+    svg.prepend(defs); svg.appendChild(r);
+  });
+  document.getElementById('replay').addEventListener('click', play);
+</script>
+</body>
+</html>
