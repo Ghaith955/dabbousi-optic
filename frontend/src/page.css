@@ -1,0 +1,26 @@
+/* Page CSS only where the skill's references allow it: photo frames, the strip, the story split, the statement. */
+html[data-type="place"] .pl-photo { margin: 0; overflow: hidden; }
+html[data-type="place"] .pl-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+.ph { display: block; overflow: hidden; aspect-ratio: 1 / 1; }
+.ph img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.ph--45 { aspect-ratio: 4 / 5; }
+.ph--43 { aspect-ratio: 4 / 3; }
+
+.strip { margin-top: var(--s-7); }
+.strip a { display: block; }
+
+.rows .rows__name small { display: block; font-weight: 400; color: var(--muted); font-size: 16px; line-height: 24px; }
+
+
+
+.close__word { font: var(--display-weight) min(12vw, 170px) / 1 var(--font-display); letter-spacing: -0.03em; margin: var(--s-6) 0 0; }
+
+.form select { font: inherit; font-size: 16px; }
+
+@media (max-width: 639px) {
+  .strip .span-3 { grid-column: auto / span 6; }
+}
+
+/* React mount point: the kit reads header.nav, main and footer as children of body */
+#root { display: contents; }

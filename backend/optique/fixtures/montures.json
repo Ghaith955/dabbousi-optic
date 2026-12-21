@@ -1,0 +1,6 @@
+[
+  {"model": "optique.monture", "pk": 1, "fields": {"nom": "Rania", "collection": "Saison", "matiere": "acetate", "coloris": "Écaille rose", "prix": 390, "image": "assets/img/photo-f187475246.webp", "ordre": 1, "visible": true}},
+  {"model": "optique.monture", "pk": 2, "fields": {"nom": "Soleil", "collection": "Saison", "matiere": "acetate", "coloris": "Ambre miel", "prix": 340, "image": "assets/img/photo-f187475237.webp", "ordre": 2, "visible": true}},
+  {"model": "optique.monture", "pk": 3, "fields": {"nom": "Carthage", "collection": "Saison", "matiere": "acetate", "coloris": "Écaille brune", "prix": 460, "image": "assets/img/photo-f88052203.webp", "ordre": 3, "visible": true}},
+  {"model": "optique.monture", "pk": 4, "fields": {"nom": "Fil d'or", "collection": "Saison", "matiere": "titane", "coloris": "Or fin", "prix": 520, "image": "assets/img/photo-f145537445.webp", "ordre": 4, "visible": true}}
+]
