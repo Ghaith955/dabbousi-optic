@@ -1,12 +1,9 @@
 # Render Blueprint: Dashboard > Blueprints > New Blueprint Instance > this repo.
 # If Render gives a service a different URL than the names below, update VITE_API_URL,
 # DJANGO_ALLOWED_HOSTS, CORS_ALLOWED_ORIGINS and CSRF_TRUSTED_ORIGINS to match.
-databases:
-  - name: dabbousi-optic-db
-    plan: free            # free Postgres expires 30 days after creation
-    databaseName: dabbousi
-    user: dabbousi
-
+# No database service: the workspace's one free Postgres is already used by another project.
+# The API keeps a SQLite file that is reset whenever the free server sleeps or redeploys (demo only).
+# For real use, create a Postgres database and add DATABASE_URL to dabbousi-optic-api.
 services:
   - type: web
     name: dabbousi-optic-api
@@ -18,10 +15,6 @@ services:
     envVars:
       - key: PYTHON_VERSION
         value: 3.11.9
-      - key: DATABASE_URL
-        fromDatabase:
-          name: dabbousi-optic-db
-          property: connectionString
       - key: DJANGO_SECRET_KEY
         generateValue: true
       - key: DJANGO_DEBUG
