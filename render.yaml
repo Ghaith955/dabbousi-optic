@@ -53,3 +53,8 @@ services:
       - path: /*
         name: X-Frame-Options
         value: SAMEORIGIN
+      # The try-on needs MediaPipe (jsdelivr WASM, googleapis model); the pages need Google Fonts.
+      # 'wasm-unsafe-eval' lets the browser compile the MediaPipe WASM; styles are inline (style={{}}).
+      - path: /*
+        name: Content-Security-Policy
+        value: "default-src 'self'; script-src 'self' 'wasm-unsafe-eval' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://dabbousi-optic-api.onrender.com https://cdn.jsdelivr.net https://storage.googleapis.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; frame-ancestors 'none'"
